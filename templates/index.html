@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="my-[0.67em] text-center text-[2rem] font-bold">{{ section.title }}</h1>
+{% for row in section.extra.link_rows %}
+<ul class="flex flex-wrap justify-center gap-x-5 px-2.5 text-[1.25rem]">
+  {% for link in row.links %}
+  <li class="mb-5">
+    <a href="{{ link.url }}" class="flex items-center gap-[0.5em] py-[0.5em] text-crimson">
+      {{ load_data(path="templates/icons/" ~ link.icon ~ ".svg", format="plain") | safe }}
+      <span>{{ link.label }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endblock content %}

@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@source "../templates/**/*.html";
+@source "../content/**/*.md";
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/fira-code-latin-wght-normal.woff2") format("woff2");
+}
+
+@theme {
+  --color-crimson: #881010;
+  --font-sans: "Fira Code", monospace;
+}

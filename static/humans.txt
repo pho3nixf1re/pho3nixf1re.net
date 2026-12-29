@@ -4,8 +4,7 @@
 # TEAM
 
 Your title: Matthew Turney
-Site: matthew.a.turney@gmail.com
-Keybase: https://keybase.io/mturney
+Site: matthew.turney@pm.me
 
 # THANKS
 
@@ -14,5 +13,5 @@ Name: Esther Turney -- My awesome mother
 
 # TECHNOLOGY COLOPHON
 
-Components: GatsbyJS, ReactJS, Fontawesome
-Software: Node.js, Webpack, SCSS, Typescript
+Components: Zola, Tailwind CSS, Material Design Icons, Fira Code
+Software: Node.js

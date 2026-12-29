@@ -9,21 +9,38 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
   release:
-    name: Release
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          # `changeset tag` needs the existing tags to tell what is already released.
+          fetch-depth: 0
 
-      - name: Install mise & tools
-        uses: jdx/mise-action@v2
+      - name: Setup mise
+        uses: jdx/mise-action@v4
 
-      - name: Install Dependencies
-        run: npm install
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Create Release Pull Request
+      - name: Create release PR or tag
+        id: changesets
         uses: changesets/action@v1
         with:
-          publish: npm run changeset tag
+          version: npm run version
+          publish: npm run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Tags pushed with GITHUB_TOKEN do not trigger workflows, but dispatches do.
+      # Running on the tag also satisfies the github-pages environment's `v*` rule.
+      - name: Deploy the new tag
+        if: steps.changesets.outputs.published == 'true'
+        run: gh workflow run deploy.yml --ref "v$(node -p "require('./package.json').version")"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

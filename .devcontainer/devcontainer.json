@@ -7,12 +7,13 @@
         "terminal.integrated.shell.linux": "/bin/zsh"
       },
       "extensions": [
-        "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "oxc.oxc-vscode",
+        "stylelint.vscode-stylelint",
         "GitHub.vscode-github-actions"
       ]
     }
   },
-  "forwardPorts": [3000],
-  "postCreateCommand": "npm install"
+  "forwardPorts": [1111],
+  "postCreateCommand": "mise trust && mise install && mise exec -- npm ci"
 }

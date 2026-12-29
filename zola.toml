@@ -1,0 +1,8 @@
+base_url = "https://pho3nixf1re.net"
+title = "Matthew Turney"
+description = "Homepage for Matthew Turney"
+compile_sass = false
+minify_html = false
+generate_feeds = false
+generate_sitemap = false
+generate_robots_txt = false

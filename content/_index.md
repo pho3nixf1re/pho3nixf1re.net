@@ -5,10 +5,7 @@ title = "Matthew Turney"
 # `icon` is the name of an SVG file in templates/icons/.
 
 [[extra.link_rows]]
-links = [
-  { label = "github", icon = "github", url = "https://github.com/pho3nixf1re" },
-  { label = "keybase", icon = "keybase", url = "https://keybase.io/mturney" },
-]
+links = [{ label = "github", icon = "github", url = "https://github.com/pho3nixf1re" }]
 
 [[extra.link_rows]]
 links = [

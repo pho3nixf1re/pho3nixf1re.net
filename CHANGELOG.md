@@ -1,5 +1,11 @@
 # pho3nixf1re.net
 
+## 4.0.1
+
+### Patch Changes
+
+- [#68](https://github.com/pho3nixf1re/pho3nixf1re.net/pull/68) [`bb631df`](https://github.com/pho3nixf1re/pho3nixf1re.net/commit/bb631df191800073b5292db2dac489a2359a15cc) Thanks [@pho3nixf1re](https://github.com/pho3nixf1re)! - Remove the dead Stack Overflow link
+
 ## 4.0.0
 
 ### Major Changes

@@ -16,9 +16,8 @@ mise install
 ## Develop
 
 ```sh
-npm ci                      # install dependencies
-npm run build:css:watch &   # watch Tailwind in the background
-zola serve                  # serve with live reload at http://127.0.0.1:1111
+npm ci      # install dependencies
+npm start   # watch Tailwind and serve with live reload at http://127.0.0.1:1111
 ```
 
 ## Build
@@ -29,9 +28,10 @@ npm run build
 
 This compiles the minified CSS to `static/style.css`, then builds the site into `public/`.
 
-## Linting and formatting
+## Tests, linting and formatting
 
 ```sh
+npm test             # run every check below, then build the site
 npm run lint         # run every check below
 npm run format       # check formatting (oxfmt)
 npm run format:fix   # fix formatting
@@ -41,7 +41,7 @@ npm run lint:md      # lint Markdown (markdownlint)
 
 ## CI and deployment
 
-- **CI** (`ci.yml`) lints and builds every pull request to `main`.
+- **CI** (`ci.yml`) runs `npm test` on every pull request to `main`.
 - **Release** (`release.yml`) runs on every push to `main`. It uses
   [Changesets](https://github.com/changesets/changesets) to open a version pull request, or to tag
   the release once that pull request is merged.

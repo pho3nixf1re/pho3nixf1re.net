@@ -13,7 +13,7 @@ links, plus a 404 page.
 | Static site generator | [Zola](https://www.getzola.org/) | Config in `zola.toml`; version pinned in `mise.toml` |
 | Templating            | Tera **2**                       | Templates in `templates/`                            |
 | CSS                   | Tailwind CSS **v4**              | Entry point: `src/input.css`                         |
-| Node                  | 24                               | Pinned in `mise.toml`                                |
+| Node                  | 26                               | Pinned in `mise.toml`                                |
 | Formatting            | `oxfmt`                          | Config in `.oxfmtrc.json`; not Prettier              |
 | CSS linting           | `stylelint`                      | Config in `.stylelintrc.json`                        |
 | Markdown linting      | `markdownlint-cli2`              | Config in `.markdownlint-cli2.jsonc`                 |
@@ -34,11 +34,12 @@ npm run build      # Tailwind → static/style.css, then Zola → public/
 ## Development
 
 ```sh
-npm run build:css:watch &   # watch Tailwind in the background
-zola serve                  # serve with live reload at http://127.0.0.1:1111
+npm start      # watch Tailwind and serve with live reload at http://127.0.0.1:1111
+npm test       # check formatting, lint CSS and Markdown, then build the site
 ```
 
-Run `npm run lint` and `npm run build` before committing.
+Run `npm test` before committing. CI runs the same command. The build is part of it because Zola
+reports template and content errors only when it builds.
 
 ## Structure
 

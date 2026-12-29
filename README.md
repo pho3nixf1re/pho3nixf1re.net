@@ -45,5 +45,5 @@ npm run lint:md      # lint Markdown (markdownlint)
 - **Release** (`release.yml`) runs on every push to `main`. It uses
   [Changesets](https://github.com/changesets/changesets) to open a version pull request, or to tag
   the release once that pull request is merged.
-- **Deploy** (`deploy.yml`) publishes `public/` to GitHub Pages. The release workflow calls it after
-  tagging. To redeploy by hand, run it with a version tag selected as the ref.
+- **Deploy** (`deploy.yml`) publishes `public/` to GitHub Pages. The release workflow starts it on
+  the new tag. To redeploy by hand, run it with a version tag selected as the ref.

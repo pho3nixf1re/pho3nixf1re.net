@@ -4,9 +4,7 @@ on:
   push:
     tags:
       - "v**"
-  # Called by release.yml: tags pushed with GITHUB_TOKEN do not trigger workflows.
-  workflow_call:
-  # Manual redeploy: select a version tag as the ref.
+  # Started by release.yml on the new tag. To redeploy by hand, select a version tag as the ref.
   workflow_dispatch:
 
 concurrency:

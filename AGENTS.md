@@ -80,6 +80,7 @@ Do not create version tags by hand.
 
 ## Deployment
 
-`deploy.yml` publishes to GitHub Pages. `release.yml` calls it directly, because tags pushed with
-`GITHUB_TOKEN` do not trigger other workflows. `static/CNAME` holds the custom domain and must stay
-in place.
+`deploy.yml` publishes to GitHub Pages. After tagging, `release.yml` starts it with
+`gh workflow run` on the new tag, because tags pushed with `GITHUB_TOKEN` do not trigger other
+workflows. Deploys must run on a `v*` tag: the `github-pages` environment only allows those refs.
+`static/CNAME` holds the custom domain and must stay in place.

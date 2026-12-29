@@ -11,10 +11,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       pull-requests: write
-    outputs:
-      published: ${{ steps.changesets.outputs.published }}
 
     steps:
       - name: Checkout
@@ -38,11 +37,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  deploy:
-    needs: release
-    if: needs.release.outputs.published == 'true'
-    uses: ./.github/workflows/deploy.yml
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
+      # Tags pushed with GITHUB_TOKEN do not trigger workflows, but dispatches do.
+      # Running on the tag also satisfies the github-pages environment's `v*` rule.
+      - name: Deploy the new tag
+        if: steps.changesets.outputs.published == 'true'
+        run: gh workflow run deploy.yml --ref "v$(node -p "require('./package.json').version")"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

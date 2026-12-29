@@ -34,6 +34,8 @@ jobs:
         with:
           version: npm run version
           publish: npm run release
+          # `main` requires signed commits. Commits made through the API are signed by GitHub.
+          commitMode: github-api
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -1,5 +1,15 @@
 # pho3nixf1re.net
 
+## 4.0.0
+
+### Major Changes
+
+- [#65](https://github.com/pho3nixf1re/pho3nixf1re.net/pull/65) [`e3d04cf`](https://github.com/pho3nixf1re/pho3nixf1re.net/commit/e3d04cf06719b04c28f3223d83f60f1bd749926b) Thanks [@pho3nixf1re](https://github.com/pho3nixf1re)! - Replace Next.js with Zola and Tailwind CSS
+
+### Patch Changes
+
+- [#65](https://github.com/pho3nixf1re/pho3nixf1re.net/pull/65) [`a104f34`](https://github.com/pho3nixf1re/pho3nixf1re.net/commit/a104f346bbf497667574be30d0239062dc8db43e) Thanks [@pho3nixf1re](https://github.com/pho3nixf1re)! - Remove the Keybase link
+
 ## 3.0.3
 
 ### Patch Changes

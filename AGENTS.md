@@ -77,6 +77,10 @@ shortcodes were removed. `oxfmt` ignores `templates/` because it does not unders
 2. Merge to `main`. The release workflow opens a version pull request.
 3. Merge that pull request. The workflow tags the release and deploys it.
 
+The release workflow opens the version pull request with `GITHUB_TOKEN`, so the required `test`
+check does not start by itself. Select **Approve workflows to run** on the pull request, or close
+and reopen it, to start the check.
+
 Do not create version tags by hand.
 
 ## Deployment
